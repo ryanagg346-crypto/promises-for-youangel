@@ -1,0 +1,271 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Promise Day Romantic Color Palette */
+    --sky-blue: 213 58% 78%;
+    --lavender: 263 35% 85%;
+    --blush-pink: 351 76% 92%;
+    --cream: 33 100% 97%;
+    --gold: 40 64% 69%;
+    --gold-glow: 40 70% 75%;
+    --deep-rose: 340 60% 65%;
+    --soft-white: 30 50% 98%;
+    
+    /* Semantic Tokens */
+    --background: 33 100% 97%;
+    --foreground: 263 25% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 263 25% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 263 25% 25%;
+
+    --primary: 340 60% 65%;
+    --primary-foreground: 30 50% 98%;
+
+    --secondary: 213 58% 78%;
+    --secondary-foreground: 263 25% 25%;
+
+    --muted: 263 35% 85%;
+    --muted-foreground: 263 20% 45%;
+
+    --accent: 40 64% 69%;
+    --accent-foreground: 263 25% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 263 25% 88%;
+    --input: 263 25% 88%;
+    --ring: 340 60% 65%;
+
+    --radius: 1rem;
+
+    /* Custom Gradients */
+    --gradient-romantic: linear-gradient(135deg, hsl(var(--blush-pink)), hsl(var(--lavender)), hsl(var(--sky-blue)));
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-glow)));
+    --gradient-hero: linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--blush-pink) / 0.3) 50%, hsl(var(--lavender) / 0.2) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100% / 0.9), hsl(var(--blush-pink) / 0.3));
+    
+    /* Shadows */
+    --shadow-romantic: 0 10px 40px -10px hsl(var(--deep-rose) / 0.2);
+    --shadow-glow: 0 0 30px hsl(var(--blush-pink) / 0.5);
+    --shadow-gold: 0 0 20px hsl(var(--gold) / 0.4);
+    --shadow-card: 0 8px 32px -8px hsl(var(--lavender) / 0.4);
+    
+    /* Fonts */
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Quicksand', sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    cursor: none !important;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+  }
+}
+
+@layer utilities {
+  .text-gradient-romantic {
+    background: linear-gradient(135deg, hsl(var(--deep-rose)), hsl(var(--gold)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-romantic {
+    background: var(--gradient-romantic);
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-romantic {
+    box-shadow: var(--shadow-romantic);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-effect {
+    background: hsl(0 0% 100% / 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--blush-pink) / 0.5);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--blush-pink) / 0.8), 0 0 60px hsl(var(--gold) / 0.3);
+    }
+  }
+
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  .heartbeat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% {
+      transform: scale(1);
+    }
+    14% {
+      transform: scale(1.1);
+    }
+    28% {
+      transform: scale(1);
+    }
+    42% {
+      transform: scale(1.1);
+    }
+    70% {
+      transform: scale(1);
+    }
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--cream)) 0%,
+      hsl(var(--gold) / 0.3) 50%,
+      hsl(var(--cream)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .ribbon-flow {
+    animation: ribbon-flow 8s ease-in-out infinite;
+  }
+
+  @keyframes ribbon-flow {
+    0%, 100% {
+      transform: translateX(-5%) translateY(0) rotate(-2deg);
+    }
+    25% {
+      transform: translateX(0%) translateY(-10px) rotate(0deg);
+    }
+    50% {
+      transform: translateX(5%) translateY(0) rotate(2deg);
+    }
+    75% {
+      transform: translateX(0%) translateY(10px) rotate(0deg);
+    }
+  }
+
+  .typewriter {
+    overflow: hidden;
+    border-right: 2px solid hsl(var(--gold));
+    white-space: nowrap;
+    animation: typing 4s steps(50, end), blink-caret 0.75s step-end infinite;
+  }
+
+  @keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+  }
+
+  @keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: hsl(var(--gold)); }
+  }
+
+  .handwriting {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--cream));
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, hsl(var(--blush-pink)), hsl(var(--lavender)));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, hsl(var(--deep-rose)), hsl(var(--lavender)));
+}
